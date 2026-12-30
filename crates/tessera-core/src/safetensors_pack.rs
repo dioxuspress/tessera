@@ -45,9 +45,9 @@ pub fn pack_weights_to_safetensors_bytes(
     views.push((name.as_str(), tv));
   }
 
-  let mut meta = HashMap::new();
-  meta.insert("framework".to_string(), "rust-safetensors".to_string());
-  meta.insert("project".to_string(), "tessera-v1.0.0".to_string());
+  // Single metadata key guarantees deterministic JSON header serialization across HashMap seeds.
+  let mut meta = HashMap::with_capacity(1);
+  meta.insert("project".to_string(), "tessera-v1.0.0-rust-safetensors".to_string());
   let serialized = safetensors::tensor::serialize(views, Some(meta))?;
   Ok(serialized)
 }

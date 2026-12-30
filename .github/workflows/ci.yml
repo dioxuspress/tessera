@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint-boundary-test-and-bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy workspace (zero unwrap/expect)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Enforce 4-crate physical dependency boundaries
+        run: |
+          cargo check -p tessera-core --all-targets
+          cargo check -p tessera-candle --all-targets
+          cargo check -p tessera-burn --all-targets
+          python3 - <<'PY'
+          import subprocess, sys
+          checks = {
+            "tessera-core": ("candle", "burn", "tokio"),
+            "tessera-candle": ("burn", "tokio"),
+            "tessera-burn": ("candle", "tokio"),
+          }
+          for pkg, banned in checks.items():
+            tree = subprocess.check_output(
+              ["cargo", "tree", "-p", pkg, "--prefix", "none"], text=True
+            )
+            for dep in banned:
+              if any(line.startswith(dep) for line in tree.splitlines()):
+                sys.exit(f"Boundary violation: {pkg} depends on {dep}")
+          print("4-crate dependency boundaries verified cleanly.")
+          PY
+
+      - name: Run full workspace unit & cross-language golden parity tests
+        run: cargo test --workspace
+
+      - name: Syntax-check Python reference & benchmark scripts
+        run: |
+          python3 -m py_compile reference/python/export_tessera_rust_fixture.py reference/python/hybrid_checkpoint_state_pool.py scripts/run_offline_benchmarks.py
+
+      - name: Run offline parity & microbenchmark verification gate
+        run: python3 scripts/run_offline_benchmarks.py --profile debug --verify-only
+
+      - name: Smoke-test all 8 production CLI subcommands
+        run: |
+          cargo run -p tessera -- verify-golden
+          cargo run -p tessera -- safetensors-inspect
+          cargo run -p tessera -- staircase-mask --seq-len 16 --block-size 4
+          cargo run -p tessera -- coreset --top-p 0.85
+          cargo run -p tessera -- decode --tau 0.90 --engine both
+          cargo run -p tessera -- cow-pool --delta 64 --rollback-pos 213
+          cargo run -p tessera -- serve-audit
+          cargo run -p tessera -- bench --verify-only

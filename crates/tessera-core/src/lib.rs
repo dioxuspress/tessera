@@ -58,6 +58,8 @@ mod tests {
     assert_eq!(loaded.fixture.weights.len(), 29);
 
     let st_bytes = pack_weights_to_safetensors_bytes(&loaded.fixture.weights)?;
+    let st_bytes_repeat = pack_weights_to_safetensors_bytes(&loaded.fixture.weights)?;
+    assert_eq!(st_bytes, st_bytes_repeat, "SafeTensors packing must be byte-deterministic");
     let report = inspect_safetensors_header(&st_bytes)?;
     assert_eq!(report.tensor_count, 29);
     assert_eq!(report.total_f32_params, 32_619);
