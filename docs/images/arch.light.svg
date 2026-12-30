@@ -1,0 +1,439 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="728" viewBox="0 0 1540 728" role="img" aria-label="Rust 2024 · Candle 0.11 · Burn 0.22.1 Flex · SafeTensors 0.8 · Tokio 1.49 · Gated DeltaNet · Clover BlockCoreset Block-Diffusion LLMs &amp; Pure-Rust Hybrid Inference — `tessera` v1.0.0 — Pure-Rust Dual-Engine Block-Diffusion, Gated DeltaNet &amp; MoE" data-diagram-kind="arch">
+  <title>Rust 2024 · Candle 0.11 · Burn 0.22.1 Flex · SafeTensors 0.8 · Tokio 1.49 · Gated DeltaNet · Clover BlockCoreset Block-Diffusion LLMs &amp; Pure-Rust Hybrid Inference — `tessera` v1.0.0 — Pure-Rust Dual-Engine Block-Diffusion, Gated DeltaNet &amp; MoE</title>
+  <desc>Rust 2024 · Candle 0.11 · Burn 0.22.1 Flex · SafeTensors 0.8 · Tokio 1.49 · Gated DeltaNet · Clover BlockCoreset Block-Diffusion LLMs &amp; Pure-Rust Hybrid Inference — `tessera` v1.0.0 — Pure-Rust Dual-Engine Block-Diffusion, Gated DeltaNet &amp; MoE: 4-Crate Physical-Boundary Workspace (`tessera-core` · `tessera-candle` · `tessera-burn` · `tessera`): L4 Parity (`&lt; 1e-5`) · `2L×2L` Staircase · `BlockCoreset` · `Delta=64` CoW Pool</desc>
+  <defs>
+    <style>
+      @keyframes specdraw-dash-flow {
+        from { stroke-dashoffset: var(--specdraw-period, 20); }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes specdraw-pulse-flow {
+        from { stroke-dashoffset: 56; }
+        to { stroke-dashoffset: 0; }
+      }
+      .specdraw-pulse { opacity: 0; pointer-events: none; }
+      .specdraw-edge-hit { cursor: pointer; }
+      [data-edge-label] { cursor: pointer; }
+      @media (prefers-reduced-motion: no-preference) {
+        .specdraw-edge[data-flow="on"][data-dashed="true"] { animation: specdraw-dash-flow 1.35s linear infinite; }
+        .specdraw-edge[data-flow="on"][data-dashed="false"] { stroke-opacity: 0.44; }
+        .specdraw-pulse[data-flow="on"] { opacity: 0.96; animation: specdraw-pulse-flow 1.85s linear infinite; }
+        [data-flow-mode="hover"] .specdraw-edge,
+        [data-flow-mode="hover"] .specdraw-edge[data-flow][data-dashed] { animation: none; stroke-opacity: 1; }
+        [data-flow-mode="hover"] .specdraw-pulse,
+        [data-flow-mode="hover"] .specdraw-pulse[data-flow] { opacity: 0; animation: none; }
+        [data-flow-mode="hover"] .specdraw-edge.specdraw-edge-related[data-dashed="true"] { animation: specdraw-dash-flow 1.35s linear infinite; }
+        [data-flow-mode="hover"] .specdraw-edge.specdraw-edge-related[data-dashed="false"] { stroke-opacity: 0.44; }
+        [data-flow-mode="hover"] .specdraw-pulse.specdraw-edge-related { opacity: 0.96; animation: specdraw-pulse-flow 1.85s linear infinite; }
+        [data-flow-mode="all"] .specdraw-edge[data-dashed="true"] { animation: specdraw-dash-flow 1.35s linear infinite; }
+        [data-flow-mode="all"] .specdraw-edge[data-dashed="false"] { stroke-opacity: 0.44; }
+        [data-flow-mode="all"] .specdraw-pulse { opacity: 0.96; animation: specdraw-pulse-flow 1.85s linear infinite; }
+        [data-flow-mode="marked"] .specdraw-edge,
+        [data-flow-mode="marked"] .specdraw-edge[data-flow][data-dashed] { animation: none; stroke-opacity: 1; }
+        [data-flow-mode="marked"] .specdraw-pulse,
+        [data-flow-mode="marked"] .specdraw-pulse[data-flow] { opacity: 0; animation: none; }
+        [data-flow-mode="marked"] .specdraw-edge[data-flow-explicit="true"][data-dashed="true"] { animation: specdraw-dash-flow 1.35s linear infinite; }
+        [data-flow-mode="marked"] .specdraw-edge[data-flow-explicit="true"][data-dashed="false"] { stroke-opacity: 0.44; }
+        [data-flow-mode="marked"] .specdraw-pulse[data-flow-explicit="true"] { opacity: 0.96; animation: specdraw-pulse-flow 1.85s linear infinite; }
+        [data-flow-mode="off"] .specdraw-edge,
+        [data-flow-mode="off"] .specdraw-edge[data-flow][data-dashed] { animation: none; stroke-opacity: 1; }
+        [data-flow-mode="off"] .specdraw-pulse,
+        [data-flow-mode="off"] .specdraw-pulse[data-flow] { opacity: 0; animation: none; }
+        [data-studio-paused="true"] .specdraw-edge,
+        [data-studio-paused="true"] .specdraw-pulse { animation-play-state: paused !important; }
+      }
+      .specdraw-dimmed { opacity: 0.22; transition: opacity 140ms ease; }
+      .specdraw-edge-selected { stroke-width: 3.1px !important; stroke-opacity: 1 !important; filter: drop-shadow(0 0 3px rgba(37, 99, 235, 0.72)); }
+      .specdraw-label-selected rect { stroke: #2563eb !important; stroke-width: 1.8 !important; }
+      .specdraw-edge-related { stroke-opacity: 1; }
+    </style>
+    <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrow-normal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-error" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#DC2626"/>
+    </marker>
+    <marker id="uml-hollow-triangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 Z" fill="#FAFBFD" stroke="#64748B" stroke-width="1.4" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-filled-diamond" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="12" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 5 L 7 1.2 L 13 5 L 7 8.8 Z" fill="#EA580C" stroke="#EA580C" stroke-width="1.2" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-hollow-diamond" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="12" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 5 L 7 1.2 L 13 5 L 7 8.8 Z" fill="#FAFBFD" stroke="#64748B" stroke-width="1.3" stroke-linejoin="round"/>
+    </marker>
+    <marker id="uml-open-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1.5 1.8 L 8.8 5 L 1.5 8.2" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="marker-cross" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 2.5 2.5 L 9.5 9.5 M 9.5 2.5 L 2.5 9.5" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round"/>
+    </marker>
+    <marker id="marker-dot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="5" cy="5" r="3.2" fill="#64748B"/>
+    </marker>
+    <marker id="er-one" viewBox="0 0 14 12" refX="12" refY="6" markerWidth="12" markerHeight="10" orient="auto-start-reverse">
+      <line x1="6" y1="1.5" x2="6" y2="10.5" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="10" y1="1.5" x2="10" y2="10.5" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>
+    </marker>
+    <marker id="er-zero-one" viewBox="0 0 16 12" refX="14" refY="6" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+      <circle cx="5" cy="6" r="3.1" fill="#FAFBFD" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="11.5" y1="1.5" x2="11.5" y2="10.5" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>
+    </marker>
+    <marker id="er-one-more" viewBox="0 0 16 12" refX="14" refY="6" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+      <line x1="4" y1="1.5" x2="4" y2="10.5" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M 14 1.5 L 5.5 6 L 14 10.5 M 5.5 6 L 14 6" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="er-zero-more" viewBox="0 0 18 12" refX="16" refY="6" markerWidth="15" markerHeight="10" orient="auto-start-reverse">
+      <circle cx="4.5" cy="6" r="3.0" fill="#FAFBFD" stroke="#64748B" stroke-width="1.5"/>
+      <path d="M 16 1.5 L 8 6 L 16 10.5 M 8 6 L 16 6" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1540" height="728" fill="#FAFBFD"/>
+  <g class="doc-header">
+<text x="36.00" y="54.92" font-size="22.0" font-weight="700" fill="#0F172A" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> v1.0.0 — Pure-Rust Dual-Engine Block-Diffusion, Gated DeltaNet &amp; MoE</tspan></text>
+<text x="36.00" y="78.18" font-size="13.0" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">4-Crate Physical-Boundary Workspace (</tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera-core</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> · </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera-candle</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> · </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera-burn</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> · </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera):</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> L4 Parity (</tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">&lt; 1e-5)</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> · </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">2L×2L</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> Staircase · </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">BlockCoreset</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> · </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Delta=64</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> CoW Pool</tspan></text>
+    <line x1="36.0" y1="93.0" x2="1504.0" y2="93.0" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="36.0" y="91.5" width="56" height="3" rx="1.5" fill="#EA580C"/>
+  </g>
+  <g class="arch-layers">
+    <rect data-layer="l1_core" x="36.0" y="112.0" width="1448.0" height="120.0" rx="12" fill="#F8FBFF" stroke="#93C5FD" stroke-width="1"/>
+    <path d="M 48.0 112.0 h 116.0 v 120.0 h -116.0 a 12 12 0 0 1 -12 -12 v -96.0 a 12 12 0 0 1 12 -12 z" fill="#DBEAFE"/>
+    <rect x="38.0" y="124.0" width="4" height="96.0" rx="2" fill="#2563EB"/>
+    <line x1="164.0" y1="112.0" x2="164.0" y2="232.0" stroke="#93C5FD" stroke-width="1" opacity="0.65"/>
+<text x="54.07" y="149.73" font-size="13.0" font-weight="700" fill="#1E3A8A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Pure Primitives</tspan></text>
+<text x="70.11" y="167.73" font-size="13.0" font-weight="700" fill="#1E3A8A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">&amp; Formats</tspan></text>
+<text x="49.04" y="185.68" font-size="13.0" font-weight="700" fill="#1E3A8A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">(</tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera-core</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> ·</tspan></text>
+<text x="64.12" y="203.73" font-size="13.0" font-weight="700" fill="#1E3A8A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">0 ML/Tokio)</tspan></text>
+    <rect data-layer="l2_engines" x="36.0" y="256.0" width="1448.0" height="120.0" rx="12" fill="#FFFDF5" stroke="#FCD34D" stroke-width="1"/>
+    <path d="M 48.0 256.0 h 116.0 v 120.0 h -116.0 a 12 12 0 0 1 -12 -12 v -96.0 a 12 12 0 0 1 12 -12 z" fill="#FEF3C7"/>
+    <rect x="38.0" y="268.0" width="4" height="96.0" rx="2" fill="#D97706"/>
+    <line x1="164.0" y1="256.0" x2="164.0" y2="376.0" stroke="#FCD34D" stroke-width="1" opacity="0.65"/>
+<text x="60.91" y="284.73" font-size="13.0" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Isolated Dual</tspan></text>
+<text x="76.58" y="302.73" font-size="13.0" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Engines</tspan></text>
+<text x="68.35" y="320.68" font-size="13.0" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">(</tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera-</tspan></text>
+<text x="74.89" y="338.68" font-size="13.0" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">candle</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> ·</tspan></text>
+<text x="51.30" y="356.68" font-size="13.0" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera-burn)</tspan></text>
+    <rect data-layer="l3_decode" x="36.0" y="400.0" width="1448.0" height="112.0" rx="12" fill="#FAF9FF" stroke="#C4B5FD" stroke-width="1"/>
+    <path d="M 48.0 400.0 h 116.0 v 112.0 h -116.0 a 12 12 0 0 1 -12 -12 v -88.0 a 12 12 0 0 1 12 -12 z" fill="#EDE9FE"/>
+    <rect x="38.0" y="412.0" width="4" height="88.0" rx="2" fill="#7C3AED"/>
+    <line x1="164.0" y1="400.0" x2="164.0" y2="512.0" stroke="#C4B5FD" stroke-width="1" opacity="0.65"/>
+<text x="52.72" y="433.73" font-size="13.0" font-weight="700" fill="#4C1D95" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Parallel Decode</tspan></text>
+<text x="66.95" y="451.73" font-size="13.0" font-weight="700" fill="#4C1D95" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">&amp; Guardrail</tspan></text>
+<text x="50.17" y="469.73" font-size="13.0" font-weight="700" fill="#4C1D95" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">(Clover Controls</tspan></text>
+<text x="80.49" y="487.68" font-size="13.0" font-weight="700" fill="#4C1D95" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">&amp; </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Jev)</tspan></text>
+    <rect data-layer="l4_serving" x="36.0" y="536.0" width="1448.0" height="112.0" rx="12" fill="#F7FEFD" stroke="#5EEAD4" stroke-width="1"/>
+    <path d="M 48.0 536.0 h 116.0 v 112.0 h -116.0 a 12 12 0 0 1 -12 -12 v -88.0 a 12 12 0 0 1 12 -12 z" fill="#CCFBF1"/>
+    <rect x="38.0" y="548.0" width="4" height="88.0" rx="2" fill="#0D9488"/>
+    <line x1="164.0" y1="536.0" x2="164.0" y2="648.0" stroke="#5EEAD4" stroke-width="1" opacity="0.65"/>
+<text x="49.66" y="569.73" font-size="13.0" font-weight="700" fill="#134E4A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Async Serving &amp;</tspan></text>
+<text x="91.69" y="587.73" font-size="13.0" font-weight="700" fill="#134E4A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">CLI</tspan></text>
+<text x="68.54" y="605.68" font-size="13.0" font-weight="700" fill="#134E4A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">(</tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> ·</tspan></text>
+<text x="59.10" y="623.68" font-size="13.0" font-weight="700" fill="#134E4A" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Tokio 1.49)</tspan></text>
+  </g>
+  <g class="arch-containers">
+  </g>
+  <g class="arch-nodes">
+    <g data-node="l4_st">
+      <path d="M 192.0 144.0 A 184.0 8.0 0 0 1 560.0 144.0 L 560.0 200.0 A 184.0 8.0 0 0 1 192.0 200.0 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <ellipse cx="376.0" cy="144.0" rx="184.0" ry="8.0" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+      <g data-icon="rust">
+        <rect x="203.0" y="163.0" width="26.0" height="26.0" rx="7.0" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.95"/>
+        <g transform="translate(208.00 168.00) scale(0.6667)">
+          <path d="M 12 5.4 A 6.6 6.6 0 1 0 12 18.6 A 6.6 6.6 0 1 0 12 5.4 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 2.4 V 5.2 M 12 18.8 V 21.6 M 2.4 12 H 5.2 M 18.8 12 H 21.6 M 5.2 5.2 L 7.2 7.2 M 16.8 16.8 L 18.8 18.8 M 18.8 5.2 L 16.8 7.2 M 7.2 16.8 L 5.2 18.8" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 9.2 A 2.8 2.8 0 1 0 12 14.8 A 2.8 2.8 0 1 0 12 9.2 Z" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="306.66" y="172.86" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">L4 Fixture &amp; </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">SafeTensors</tspan></text>
+<text x="288.68" y="193.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">SHA-256 Lock · 132.8 KB · 29 Tensors</tspan></text>
+    </g>
+    <g data-node="staircase">
+      <polygon points="640.0,136.0 996.0,136.0 1008.0,148.0 1008.0,208.0 640.0,208.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <rect x="640.0" y="204.0" width="368.0" height="4" fill="#2563EB"/>
+      <g data-icon="rust">
+        <rect x="651.0" y="159.0" width="26.0" height="26.0" rx="7.0" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.95"/>
+        <g transform="translate(656.00 164.00) scale(0.6667)">
+          <path d="M 12 5.4 A 6.6 6.6 0 1 0 12 18.6 A 6.6 6.6 0 1 0 12 5.4 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 2.4 V 5.2 M 12 18.8 V 21.6 M 2.4 12 H 5.2 M 18.8 12 H 21.6 M 5.2 5.2 L 7.2 7.2 M 16.8 16.8 L 18.8 18.8 M 18.8 5.2 L 16.8 7.2 M 7.2 16.8 L 5.2 18.8" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 9.2 A 2.8 2.8 0 1 0 12 14.8 A 2.8 2.8 0 1 0 12 9.2 Z" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="758.58" y="168.86" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">BD3-LM </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">2L×2L</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> Staircase</tspan></text>
+<text x="751.42" y="189.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan y="189.68" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">M</tspan><tspan y="192.21" font-size="8.3" data-script="sub" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">BC</tspan><tspan y="189.68" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">/M</tspan><tspan y="192.21" font-size="8.3" data-script="sub" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">OBC</tspan><tspan y="189.68" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">/M</tspan><tspan y="192.21" font-size="8.3" data-script="sub" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">BD</tspan><tspan y="189.68" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> · 0 Leaks · 128 μs</tspan></text>
+    </g>
+    <g data-node="cow_pool">
+      <rect x="1092.0" y="140.0" width="360.0" height="68.0" rx="9" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.2"/>
+      <rect x="1088.0" y="136.0" width="368.0" height="68.0" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <rect x="1100.0" y="136.8" width="344.0" height="3.5" rx="1.75" fill="#2563EB"/>
+      <g data-icon="rust">
+        <rect x="1099.0" y="157.0" width="26.0" height="26.0" rx="7.0" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.95"/>
+        <g transform="translate(1104.00 162.00) scale(0.6667)">
+          <path d="M 12 5.4 A 6.6 6.6 0 1 0 12 18.6 A 6.6 6.6 0 1 0 12 5.4 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 2.4 V 5.2 M 12 18.8 V 21.6 M 2.4 12 H 5.2 M 18.8 12 H 21.6 M 5.2 5.2 L 7.2 7.2 M 16.8 16.8 L 18.8 18.8 M 18.8 5.2 L 16.8 7.2 M 7.2 16.8 L 5.2 18.8" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 9.2 A 2.8 2.8 0 1 0 12 14.8 A 2.8 2.8 0 1 0 12 9.2 Z" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="1201.26" y="164.86" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Delta=64</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> CoW Radix Pool</tspan></text>
+<text x="1193.35" y="185.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">16×16K 37.6 GiB · -99.51% · 17.3 μs</tspan></text>
+    </g>
+    <g data-node="candle_gdn">
+      <polygon points="192.0,280.0 548.0,280.0 560.0,292.0 560.0,352.0 192.0,352.0" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <rect x="192.0" y="348.0" width="368.0" height="4" fill="#D97706"/>
+      <g data-icon="llm">
+        <rect x="203.0" y="303.0" width="26.0" height="26.0" rx="7.0" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.95"/>
+        <g transform="translate(208.00 308.00) scale(0.6667)">
+          <path d="M 11.4 3.2 C 12.0 8.2 14.8 11.0 19.8 11.6 C 14.8 12.2 12.0 15.0 11.4 20.0 C 10.8 15.0 8.0 12.2 3.0 11.6 C 8.0 11.0 10.8 8.2 11.4 3.2 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 18.6 3.2 L 19.3 5.1 L 21.2 5.8 L 19.3 6.5 L 18.6 8.4 L 17.9 6.5 L 16.0 5.8 L 17.9 5.1 Z" fill="#D97706"/>
+        </g>
+      </g>
+<text x="285.47" y="312.86" font-size="13.5" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Candle 0.11</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> GDN + Right-Conv</tspan></text>
+<text x="300.38" y="333.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">FP32 Log-Decay · 0.0 Cache Drift</tspan></text>
+    </g>
+    <g data-node="coreset_moe">
+      <rect x="640.0" y="280.0" width="368.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <rect x="652.0" y="280.8" width="344.0" height="3.5" rx="1.75" fill="#D97706"/>
+      <g data-icon="llm">
+        <rect x="651.0" y="303.0" width="26.0" height="26.0" rx="7.0" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.95"/>
+        <g transform="translate(656.00 308.00) scale(0.6667)">
+          <path d="M 11.4 3.2 C 12.0 8.2 14.8 11.0 19.8 11.6 C 14.8 12.2 12.0 15.0 11.4 20.0 C 10.8 15.0 8.0 12.2 3.0 11.6 C 8.0 11.0 10.8 8.2 11.4 3.2 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 18.6 3.2 L 19.3 5.1 L 21.2 5.8 L 19.3 6.5 L 18.6 8.4 L 17.9 6.5 L 16.0 5.8 L 17.9 5.1 Z" fill="#D97706"/>
+        </g>
+      </g>
+<text x="741.55" y="312.86" font-size="13.5" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">BlockCoreset</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> &amp; Expert-LoRA</tspan></text>
+<text x="747.71" y="333.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">5.48 μs · 0 Idx Mismatch · 189.1 μs</tspan></text>
+    </g>
+    <g data-node="burn_flex">
+      <polygon points="1088.0,280.0 1444.0,280.0 1456.0,292.0 1456.0,352.0 1088.0,352.0" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <rect x="1088.0" y="348.0" width="368.0" height="4" fill="#D97706"/>
+      <g data-icon="gpu">
+        <rect x="1099.0" y="303.0" width="26.0" height="26.0" rx="7.0" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.95"/>
+        <g transform="translate(1104.00 308.00) scale(0.6667)">
+          <path d="M 8.2 6.8 H 15.8 Q 17.2 6.8 17.2 8.2 V 15.8 Q 17.2 17.2 15.8 17.2 H 8.2 Q 6.8 17.2 6.8 15.8 V 8.2 Q 6.8 6.8 8.2 6.8 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 10.0 10.0 H 14.0 V 14.0 H 10.0 Z" fill="#D97706"/>
+          <path d="M 9.2 3.4 V 6.6 M 12.0 3.4 V 6.6 M 14.8 3.4 V 6.6 M 9.2 17.4 V 20.6 M 12.0 17.4 V 20.6 M 14.8 17.4 V 20.6 M 3.4 9.2 H 6.6 M 3.4 12.0 H 6.6 M 3.4 14.8 H 6.6 M 17.4 9.2 H 20.6 M 17.4 12.0 H 20.6 M 17.4 14.8 H 20.6" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="1197.52" y="312.86" font-size="13.5" font-weight="700" fill="#78350F" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Burn 0.22.1</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> Flex 3D Swap</tspan></text>
+<text x="1191.53" y="333.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">swap_dims(1,2) · 279.9 μs · 6.68e-6</tspan></text>
+    </g>
+    <g data-node="low_conf">
+      <rect x="192.0" y="424.0" width="368.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <line x1="553.5" y1="432.0" x2="553.5" y2="488.0" stroke="#7C3AED" stroke-width="1.2" opacity="0.55"/>
+      <line x1="547.0" y1="432.0" x2="547.0" y2="488.0" stroke="#7C3AED" stroke-width="1.2" opacity="0.55"/>
+      <line x1="540.5" y1="432.0" x2="540.5" y2="488.0" stroke="#7C3AED" stroke-width="1.2" opacity="0.55"/>
+      <rect x="204.0" y="424.8" width="344.0" height="3.5" rx="1.75" fill="#7C3AED"/>
+      <g data-icon="agent">
+        <rect x="203.0" y="447.0" width="26.0" height="26.0" rx="7.0" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="0.95"/>
+        <g transform="translate(208.00 452.00) scale(0.6667)">
+          <path d="M 12.0 3.6 V 6.8 M 3.0 11.4 V 14.6 M 21.0 11.4 V 14.6" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12.0 2.4 A 1.2 1.2 0 1 0 12.0 4.8 A 1.2 1.2 0 1 0 12.0 2.4 Z" fill="#7C3AED"/>
+          <path d="M 6.8 6.8 H 17.2 Q 19.2 6.8 19.2 8.8 V 16.8 Q 19.2 18.8 17.2 18.8 H 6.8 Q 4.8 18.8 4.8 16.8 V 8.8 Q 4.8 6.8 6.8 6.8 Z" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 9.3 10.8 A 1.2 1.2 0 1 0 9.3 13.2 A 1.2 1.2 0 1 0 9.3 10.8 Z M 14.7 10.8 A 1.2 1.2 0 1 0 14.7 13.2 A 1.2 1.2 0 1 0 14.7 10.8 Z" fill="#7C3AED"/>
+          <path d="M 9.2 15.8 H 14.8" fill="none" stroke="#7C3AED" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="291.54" y="456.86" font-size="13.5" font-weight="700" fill="#4C1D95" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">LowConfidence</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> Unmasking</tspan></text>
+<text x="284.82" y="477.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">tau=0.90 + Top-1 Lock · 0 Mismatch</tspan></text>
+    </g>
+    <g data-node="clover_ctrl">
+      <polygon points="640.0,424.0 996.0,424.0 1008.0,436.0 1008.0,496.0 640.0,496.0" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.2"/>
+      <rect x="640.0" y="492.0" width="368.0" height="4" fill="#7C3AED"/>
+      <g data-icon="rust">
+        <rect x="651.0" y="447.0" width="26.0" height="26.0" rx="7.0" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="0.95"/>
+        <g transform="translate(656.00 452.00) scale(0.6667)">
+          <path d="M 12 5.4 A 6.6 6.6 0 1 0 12 18.6 A 6.6 6.6 0 1 0 12 5.4 Z" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 2.4 V 5.2 M 12 18.8 V 21.6 M 2.4 12 H 5.2 M 18.8 12 H 21.6 M 5.2 5.2 L 7.2 7.2 M 16.8 16.8 L 18.8 18.8 M 18.8 5.2 L 16.8 7.2 M 7.2 16.8 L 5.2 18.8" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12 9.2 A 2.8 2.8 0 1 0 12 14.8 A 2.8 2.8 0 1 0 12 9.2 Z" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="750.09" y="454.91" font-size="13.5" font-weight="700" fill="#4C1D95" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Clover Think &amp; Close Guard</tspan></text>
+<text x="741.12" y="475.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">visible_close 0% Dup · Length Brake</tspan></text>
+    </g>
+    <g data-node="jev_gate">
+      <polygon points="1097.0,424.0 1447.0,424.0 1456.0,433.0 1456.0,487.0 1447.0,496.0 1097.0,496.0 1088.0,487.0 1088.0,433.0" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <line x1="1101.0" y1="426.6" x2="1443.0" y2="426.6" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+      <g data-icon="auth">
+        <rect x="1099.0" y="448.0" width="26.0" height="26.0" rx="7.0" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="0.95"/>
+        <g transform="translate(1104.00 453.00) scale(0.6667)">
+          <path d="M 12.0 3.0 L 19.4 5.8 V 11.6 C 19.4 16.2 16.2 19.6 12.0 21.0 C 7.8 19.6 4.6 16.2 4.6 11.6 V 5.8 Z" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 12.0 8.8 A 1.9 1.9 0 1 0 12.0 12.6 A 1.9 1.9 0 1 0 12.0 8.8 Z M 12.0 12.6 V 16.0" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="1194.76" y="456.36" font-size="13.5" font-weight="700" fill="#4C1D95" text-anchor="start" xml:space="preserve"><tspan y="456.36" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Temp-Scaled </tspan><tspan y="456.36" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Jev</tspan><tspan y="456.36" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> (T</tspan><tspan y="451.50" font-size="9.7" data-script="sup" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">*</tspan><tspan y="456.36" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">=1.32)</tspan></text>
+<text x="1198.18" y="477.18" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Clean 1.999 · Haz 1.000 · 0.0 Err</tspan></text>
+    </g>
+    <g data-node="tokio_cow">
+      <polygon points="201.0,560.0 551.0,560.0 560.0,569.0 560.0,615.0 551.0,624.0 201.0,624.0 192.0,615.0 192.0,569.0" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <line x1="205.0" y1="562.6" x2="547.0" y2="562.6" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round"/>
+      <g data-icon="api">
+        <rect x="203.0" y="580.0" width="26.0" height="26.0" rx="7.0" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.95"/>
+        <g transform="translate(208.00 585.00) scale(0.6667)">
+          <path d="M 7.8 4.8 C 6.0 4.8 5.4 5.8 5.4 7.3 V 9.9 C 5.4 11.0 4.6 11.7 3.6 12.0 C 4.6 12.3 5.4 13.0 5.4 14.1 V 16.7 C 5.4 18.2 6.0 19.2 7.8 19.2" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 16.2 4.8 C 18.0 4.8 18.6 5.8 18.6 7.3 V 9.9 C 18.6 11.0 19.4 11.7 20.4 12.0 C 19.4 12.3 18.6 13.0 18.6 14.1 V 16.7 C 18.6 18.2 18.0 19.2 16.2 19.2" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 9.2 12.0 H 14.8 M 12.6 9.8 L 14.8 12.0 L 12.6 14.2" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="311.39" y="588.36" font-size="13.5" font-weight="700" fill="#134E4A" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Tokio</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> CoW Pool &amp; </tspan><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">mpsc</tspan></text>
+<text x="299.20" y="609.18" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Semaphore(2) · 0.0 Slot Mutation</tspan></text>
+    </g>
+    <g data-node="auto_remask">
+      <rect x="640.0" y="560.0" width="368.0" height="64.0" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <rect x="652.0" y="560.8" width="344.0" height="3.5" rx="1.75" fill="#0D9488"/>
+      <g data-icon="observability">
+        <rect x="651.0" y="579.0" width="26.0" height="26.0" rx="7.0" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.95"/>
+        <g transform="translate(656.00 584.00) scale(0.6667)">
+          <path d="M 5.2 4.6 H 18.8 Q 20.6 4.6 20.6 6.4 V 17.6 Q 20.6 19.4 18.8 19.4 H 5.2 Q 3.4 19.4 3.4 17.6 V 6.4 Q 3.4 4.6 5.2 4.6 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 5.6 12.6 H 8.4 L 10.2 8.2 L 13.0 16.0 L 14.9 11.2 L 16.3 12.6 H 18.4" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="752.16" y="588.91" font-size="13.5" font-weight="700" fill="#134E4A" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Self-Healing Auto-Remask</tspan></text>
+<text x="743.90" y="609.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Hazard -&gt; tau=0.96 -&gt; 1.999 · Block</tspan></text>
+    </g>
+    <g data-node="cli_ci">
+      <rect x="1088.0" y="560.0" width="368.0" height="64.0" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8" filter="url(#card-shadow)"/>
+      <rect x="1100.0" y="560.8" width="344.0" height="3.5" rx="1.75" fill="#0D9488"/>
+      <g data-icon="terminal">
+        <rect x="1099.0" y="579.0" width="26.0" height="26.0" rx="7.0" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.95"/>
+        <g transform="translate(1104.00 584.00) scale(0.6667)">
+          <path d="M 5.2 4.8 H 18.8 Q 20.6 4.8 20.6 6.6 V 17.4 Q 20.6 19.2 18.8 19.2 H 5.2 Q 3.4 19.2 3.4 17.4 V 6.6 Q 3.4 4.8 5.2 4.8 Z" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 7.4 9.4 L 10.8 12.2 L 7.4 15.0 M 12.6 15.0 H 16.8" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+<text x="1208.17" y="588.86" font-size="13.5" font-weight="700" fill="#134E4A" text-anchor="start" xml:space="preserve"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">tessera</tspan><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> 8-Cmd CLI &amp; CI</tspan></text>
+<text x="1210.75" y="609.68" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">3.77 MiB Binary · 12/12 Tests</tspan></text>
+    </g>
+  </g>
+  <g class="edges">
+    <path class="specdraw-edge" data-edge="staircase-&gt;coreset_moe" data-from="staircase" data-to="coreset_moe" data-from-side="bottom" data-to-side="top" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="824.0,208.0;824.0,280.0" d="M 824.00 208.00 L 824.00 280.00" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+    <path class="specdraw-pulse" data-edge-pulse="staircase-&gt;coreset_moe" data-from="staircase" data-to="coreset_moe" data-flow="off" data-flow-explicit="false" d="M 824.00 208.00 L 824.00 280.00" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="staircase-&gt;coreset_moe" data-from="staircase" data-to="coreset_moe" d="M 824.00 208.00 L 824.00 280.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path class="specdraw-edge" data-edge="cow_pool-&gt;burn_flex" data-from="cow_pool" data-to="burn_flex" data-from-side="bottom" data-to-side="top" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="1272.0,208.0;1272.0,280.0" d="M 1272.00 208.00 L 1272.00 280.00" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+    <path class="specdraw-pulse" data-edge-pulse="cow_pool-&gt;burn_flex" data-from="cow_pool" data-to="burn_flex" data-flow="off" data-flow-explicit="false" d="M 1272.00 208.00 L 1272.00 280.00" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="cow_pool-&gt;burn_flex" data-from="cow_pool" data-to="burn_flex" d="M 1272.00 208.00 L 1272.00 280.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path class="specdraw-edge" data-edge="burn_flex-&gt;cli_ci" data-from="burn_flex" data-to="cli_ci" data-from-side="right" data-to-side="right" data-dashed="true" data-flow="off" data-flow-explicit="false" data-edge-points="1456.0,316.0;1472.0,316.0;1472.0,592.0;1456.0,592.0" d="M 1456.00 316.00 L 1465.60 316.00 Q 1472.00 316.00 1472.00 322.40 L 1472.00 585.60 Q 1472.00 592.00 1465.60 592.00 L 1456.00 592.00" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-dashed)"/>
+    <path class="specdraw-edge-hit" data-edge="burn_flex-&gt;cli_ci" data-from="burn_flex" data-to="cli_ci" d="M 1456.00 316.00 L 1465.60 316.00 Q 1472.00 316.00 1472.00 322.40 L 1472.00 585.60 Q 1472.00 592.00 1465.60 592.00 L 1456.00 592.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path class="specdraw-edge" data-edge="tokio_cow-&gt;auto_remask" data-from="tokio_cow" data-to="auto_remask" data-from-side="right" data-to-side="left" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="560.0,592.0;640.0,592.0" d="M 560.00 592.00 L 640.00 592.00" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-normal)"/>
+    <path class="specdraw-pulse" data-edge-pulse="tokio_cow-&gt;auto_remask" data-from="tokio_cow" data-to="auto_remask" data-flow="off" data-flow-explicit="false" d="M 560.00 592.00 L 640.00 592.00" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="tokio_cow-&gt;auto_remask" data-from="tokio_cow" data-to="auto_remask" d="M 560.00 592.00 L 640.00 592.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path class="specdraw-edge" data-edge="low_conf-&gt;tokio_cow" data-from="low_conf" data-to="tokio_cow" data-from-side="bottom" data-to-side="top" data-dashed="true" data-flow="off" data-flow-explicit="false" data-edge-points="376.0,496.0;376.0,560.0" d="M 376.00 496.00 L 376.00 560.00" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow-dashed)"/>
+    <path class="specdraw-edge-hit" data-edge="low_conf-&gt;tokio_cow" data-from="low_conf" data-to="tokio_cow" d="M 376.00 496.00 L 376.00 560.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path class="specdraw-edge" data-edge="l4_st-&gt;tokio_cow" data-from="l4_st" data-to="tokio_cow" data-from-side="left" data-to-side="left" data-dashed="true" data-flow="off" data-flow-explicit="false" data-edge-points="192.0,172.0;176.0,172.0;176.0,176.0;184.0,176.0;184.0,584.0;176.0,584.0;176.0,592.0;192.0,592.0" d="M 192.00 172.00 L 177.60 172.00 Q 176.00 172.00 176.00 173.60 L 176.00 174.40 Q 176.00 176.00 177.60 176.00 L 180.80 176.00 Q 184.00 176.00 184.00 179.20 L 184.00 580.80 Q 184.00 584.00 180.80 584.00 L 179.20 584.00 Q 176.00 584.00 176.00 587.20 L 176.00 588.80 Q 176.00 592.00 179.20 592.00 L 192.00 592.00" fill="none" stroke="#DC2626" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" style="--specdraw-period:16" marker-end="url(#arrow-error)"/>
+    <path class="specdraw-edge-hit" data-edge="l4_st-&gt;tokio_cow" data-from="l4_st" data-to="tokio_cow" d="M 192.00 172.00 L 177.60 172.00 Q 176.00 172.00 176.00 173.60 L 176.00 174.40 Q 176.00 176.00 177.60 176.00 L 180.80 176.00 Q 184.00 176.00 184.00 179.20 L 184.00 580.80 Q 184.00 584.00 180.80 584.00 L 179.20 584.00 Q 176.00 584.00 176.00 587.20 L 176.00 588.80 Q 176.00 592.00 179.20 592.00 L 192.00 592.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path data-edge-halo="l4_st-&gt;candle_gdn" data-from="l4_st" data-to="candle_gdn" d="M 376.00 208.00 L 376.00 280.00" fill="none" stroke="#FAFBFD" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path class="specdraw-edge" data-edge="l4_st-&gt;candle_gdn" data-from="l4_st" data-to="candle_gdn" data-from-side="bottom" data-to-side="top" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="376.0,208.0;376.0,280.0" d="M 376.00 208.00 L 376.00 280.00" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+    <path class="specdraw-pulse" data-edge-pulse="l4_st-&gt;candle_gdn" data-from="l4_st" data-to="candle_gdn" data-flow="off" data-flow-explicit="false" d="M 376.00 208.00 L 376.00 280.00" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="l4_st-&gt;candle_gdn" data-from="l4_st" data-to="candle_gdn" d="M 376.00 208.00 L 376.00 280.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path data-edge-halo="candle_gdn-&gt;coreset_moe" data-from="candle_gdn" data-to="coreset_moe" d="M 560.00 316.00 L 640.00 316.00" fill="none" stroke="#FAFBFD" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path class="specdraw-edge" data-edge="candle_gdn-&gt;coreset_moe" data-from="candle_gdn" data-to="coreset_moe" data-from-side="right" data-to-side="left" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="560.0,316.0;640.0,316.0" d="M 560.00 316.00 L 640.00 316.00" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+    <path class="specdraw-pulse" data-edge-pulse="candle_gdn-&gt;coreset_moe" data-from="candle_gdn" data-to="coreset_moe" data-flow="off" data-flow-explicit="false" d="M 560.00 316.00 L 640.00 316.00" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="candle_gdn-&gt;coreset_moe" data-from="candle_gdn" data-to="coreset_moe" d="M 560.00 316.00 L 640.00 316.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path data-edge-halo="coreset_moe-&gt;low_conf" data-from="coreset_moe" data-to="low_conf" d="M 824.00 352.00 L 824.00 380.00 Q 824.00 388.00 816.00 388.00 L 384.00 388.00 Q 376.00 388.00 376.00 396.00 L 376.00 424.00" fill="none" stroke="#FAFBFD" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path class="specdraw-edge" data-edge="coreset_moe-&gt;low_conf" data-from="coreset_moe" data-to="low_conf" data-from-side="bottom" data-to-side="top" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="824.0,352.0;824.0,388.0;376.0,388.0;376.0,424.0" d="M 824.00 352.00 L 824.00 380.00 Q 824.00 388.00 816.00 388.00 L 384.00 388.00 Q 376.00 388.00 376.00 396.00 L 376.00 424.00" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+    <path class="specdraw-pulse" data-edge-pulse="coreset_moe-&gt;low_conf" data-from="coreset_moe" data-to="low_conf" data-flow="off" data-flow-explicit="false" d="M 824.00 352.00 L 824.00 380.00 Q 824.00 388.00 816.00 388.00 L 384.00 388.00 Q 376.00 388.00 376.00 396.00 L 376.00 424.00" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="coreset_moe-&gt;low_conf" data-from="coreset_moe" data-to="low_conf" d="M 824.00 352.00 L 824.00 380.00 Q 824.00 388.00 816.00 388.00 L 384.00 388.00 Q 376.00 388.00 376.00 396.00 L 376.00 424.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path data-edge-halo="low_conf-&gt;clover_ctrl" data-from="low_conf" data-to="clover_ctrl" d="M 560.00 460.00 L 640.00 460.00" fill="none" stroke="#FAFBFD" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path class="specdraw-edge" data-edge="low_conf-&gt;clover_ctrl" data-from="low_conf" data-to="clover_ctrl" data-from-side="right" data-to-side="left" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="560.0,460.0;640.0,460.0" d="M 560.00 460.00 L 640.00 460.00" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+    <path class="specdraw-pulse" data-edge-pulse="low_conf-&gt;clover_ctrl" data-from="low_conf" data-to="clover_ctrl" data-flow="off" data-flow-explicit="false" d="M 560.00 460.00 L 640.00 460.00" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="low_conf-&gt;clover_ctrl" data-from="low_conf" data-to="clover_ctrl" d="M 560.00 460.00 L 640.00 460.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path data-edge-halo="clover_ctrl-&gt;jev_gate" data-from="clover_ctrl" data-to="jev_gate" d="M 1008.00 460.00 L 1088.00 460.00" fill="none" stroke="#FAFBFD" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path class="specdraw-edge" data-edge="clover_ctrl-&gt;jev_gate" data-from="clover_ctrl" data-to="jev_gate" data-from-side="right" data-to-side="left" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="1008.0,460.0;1088.0,460.0" d="M 1008.00 460.00 L 1088.00 460.00" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+    <path class="specdraw-pulse" data-edge-pulse="clover_ctrl-&gt;jev_gate" data-from="clover_ctrl" data-to="jev_gate" data-flow="off" data-flow-explicit="false" d="M 1008.00 460.00 L 1088.00 460.00" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="clover_ctrl-&gt;jev_gate" data-from="clover_ctrl" data-to="jev_gate" d="M 1008.00 460.00 L 1088.00 460.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path data-edge-halo="jev_gate-&gt;auto_remask" data-from="jev_gate" data-to="auto_remask" d="M 1272.00 496.00 L 1272.00 520.00 Q 1272.00 528.00 1264.00 528.00 L 832.00 528.00 Q 824.00 528.00 824.00 536.00 L 824.00 560.00" fill="none" stroke="#FAFBFD" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path class="specdraw-edge" data-edge="jev_gate-&gt;auto_remask" data-from="jev_gate" data-to="auto_remask" data-from-side="bottom" data-to-side="top" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="1272.0,496.0;1272.0,528.0;824.0,528.0;824.0,560.0" d="M 1272.00 496.00 L 1272.00 520.00 Q 1272.00 528.00 1264.00 528.00 L 832.00 528.00 Q 824.00 528.00 824.00 536.00 L 824.00 560.00" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+    <path class="specdraw-pulse" data-edge-pulse="jev_gate-&gt;auto_remask" data-from="jev_gate" data-to="auto_remask" data-flow="off" data-flow-explicit="false" d="M 1272.00 496.00 L 1272.00 520.00 Q 1272.00 528.00 1264.00 528.00 L 832.00 528.00 Q 824.00 528.00 824.00 536.00 L 824.00 560.00" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="jev_gate-&gt;auto_remask" data-from="jev_gate" data-to="auto_remask" d="M 1272.00 496.00 L 1272.00 520.00 Q 1272.00 528.00 1264.00 528.00 L 832.00 528.00 Q 824.00 528.00 824.00 536.00 L 824.00 560.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+    <path data-edge-halo="auto_remask-&gt;cli_ci" data-from="auto_remask" data-to="cli_ci" d="M 1008.00 592.00 L 1088.00 592.00" fill="none" stroke="#FAFBFD" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path class="specdraw-edge" data-edge="auto_remask-&gt;cli_ci" data-from="auto_remask" data-to="cli_ci" data-from-side="right" data-to-side="left" data-dashed="false" data-flow="off" data-flow-explicit="false" data-edge-points="1008.0,592.0;1088.0,592.0" d="M 1008.00 592.00 L 1088.00 592.00" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-main)"/>
+    <path class="specdraw-pulse" data-edge-pulse="auto_remask-&gt;cli_ci" data-from="auto_remask" data-to="cli_ci" data-flow="off" data-flow-explicit="false" d="M 1008.00 592.00 L 1088.00 592.00" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 42"/>
+    <path class="specdraw-edge-hit" data-edge="auto_remask-&gt;cli_ci" data-from="auto_remask" data-to="cli_ci" d="M 1008.00 592.00 L 1088.00 592.00" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>
+  </g>
+  <g class="edge-labels">
+    <g data-edge-label="staircase-&gt;coreset_moe" data-edge="staircase-&gt;coreset_moe" data-from="staircase" data-to="coreset_moe" data-label-cx="824.0" data-label-cy="244.0">
+      <rect x="766.86" y="233.00" width="114.29" height="22.00" rx="11.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="774.86" y="248.00" font-size="11.0" font-weight="400" fill="#334155" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Block-Causal Spec</tspan></text>
+    </g>
+    <g data-edge-label="cow_pool-&gt;burn_flex" data-edge="cow_pool-&gt;burn_flex" data-from="cow_pool" data-to="burn_flex" data-label-cx="1272.0" data-label-cy="244.0">
+      <rect x="1222.90" y="233.00" width="98.20" height="22.00" rx="11.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1230.90" y="248.00" font-size="11.0" font-weight="400" fill="#334155" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Prefix Snapshot</tspan></text>
+    </g>
+    <g data-edge-label="burn_flex-&gt;cli_ci" data-edge="burn_flex-&gt;cli_ci" data-from="burn_flex" data-to="cli_ci" data-label-cx="1458.0" data-label-cy="385.0">
+      <rect x="1412.77" y="374.00" width="90.46" height="22.00" rx="11.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1420.77" y="389.00" font-size="11.0" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">6.68e-6 Parity</tspan></text>
+    </g>
+    <g data-edge-label="tokio_cow-&gt;auto_remask" data-edge="tokio_cow-&gt;auto_remask" data-from="tokio_cow" data-to="auto_remask" data-label-cx="600.0" data-label-cy="543.0">
+      <rect x="555.91" y="532.00" width="88.19" height="22.00" rx="11.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="563.91" y="547.00" font-size="11.0" font-weight="400" fill="#334155" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">CoW Rollback</tspan></text>
+    </g>
+    <g data-edge-label="low_conf-&gt;tokio_cow" data-edge="low_conf-&gt;tokio_cow" data-from="low_conf" data-to="tokio_cow" data-label-cx="376.0" data-label-cy="528.0">
+      <rect x="327.42" y="517.00" width="97.16" height="22.00" rx="11.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="335.42" y="532.00" font-size="11.0" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Async Dispatch</tspan></text>
+    </g>
+    <g data-edge-label="l4_st-&gt;tokio_cow" data-edge="l4_st-&gt;tokio_cow" data-from="l4_st" data-to="tokio_cow" data-label-cx="236.0" data-label-cy="380.0">
+      <rect x="171.91" y="369.00" width="128.18" height="22.00" rx="11.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+<text x="179.91" y="384.00" font-size="11.0" font-weight="400" fill="#991B1B" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Tamper / Burst Reject</tspan></text>
+    </g>
+    <g data-edge-label="l4_st-&gt;candle_gdn" data-edge="l4_st-&gt;candle_gdn" data-from="l4_st" data-to="candle_gdn" data-label-cx="376.0" data-label-cy="244.0">
+      <rect x="316.39" y="233.00" width="119.22" height="22.00" rx="11.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+      <circle cx="327.39" cy="244.00" r="8.0" fill="#C2410C"/>
+<text x="325.13" y="247.82" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">1</tspan></text>
+<text x="346.39" y="248.00" font-size="11.0" font-weight="400" fill="#9A3412" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">29 F32 Tensors</tspan></text>
+    </g>
+    <g data-edge-label="candle_gdn-&gt;coreset_moe" data-edge="candle_gdn-&gt;coreset_moe" data-from="candle_gdn" data-to="coreset_moe" data-label-cx="600.0" data-label-cy="264.0">
+      <rect x="532.76" y="253.00" width="134.49" height="22.00" rx="11.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+      <circle cx="543.76" cy="264.00" r="8.0" fill="#C2410C"/>
+<text x="540.45" y="267.82" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">2</tspan></text>
+<text x="562.76" y="268.00" font-size="11.0" font-weight="400" fill="#9A3412" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">GDN + Right-Conv</tspan></text>
+    </g>
+    <g data-edge-label="coreset_moe-&gt;low_conf" data-edge="coreset_moe-&gt;low_conf" data-from="coreset_moe" data-to="low_conf" data-label-cx="600.0" data-label-cy="388.0">
+      <rect x="531.50" y="377.00" width="137.01" height="22.00" rx="11.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+      <circle cx="542.50" cy="388.00" r="8.0" fill="#C2410C"/>
+<text x="539.11" y="391.82" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">3</tspan></text>
+<text x="561.50" y="392.00" font-size="11.0" font-weight="400" fill="#9A3412" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Active Block Logits</tspan></text>
+    </g>
+    <g data-edge-label="low_conf-&gt;clover_ctrl" data-edge="low_conf-&gt;clover_ctrl" data-from="low_conf" data-to="clover_ctrl" data-label-cx="600.0" data-label-cy="512.0">
+      <rect x="539.32" y="501.00" width="121.36" height="22.00" rx="11.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+      <circle cx="550.32" cy="512.00" r="8.0" fill="#C2410C"/>
+<text x="546.77" y="515.82" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">4</tspan></text>
+<text x="569.32" y="516.00" font-size="11.0" font-weight="400" fill="#9A3412" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Parallel Unmask</tspan></text>
+    </g>
+    <g data-edge-label="clover_ctrl-&gt;jev_gate" data-edge="clover_ctrl-&gt;jev_gate" data-from="clover_ctrl" data-to="jev_gate" data-label-cx="1048.0" data-label-cy="408.0">
+      <rect x="988.54" y="397.00" width="118.91" height="22.00" rx="11.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+      <circle cx="999.54" cy="408.00" r="8.0" fill="#C2410C"/>
+<text x="996.28" y="411.82" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">5</tspan></text>
+<text x="1018.54" y="412.00" font-size="11.0" font-weight="400" fill="#9A3412" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Pooled h -&gt; Jev</tspan></text>
+    </g>
+    <g data-edge-label="jev_gate-&gt;auto_remask" data-edge="jev_gate-&gt;auto_remask" data-from="jev_gate" data-to="auto_remask" data-label-cx="1048.0" data-label-cy="528.0">
+      <rect x="997.74" y="517.00" width="100.51" height="22.00" rx="11.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+      <circle cx="1008.74" cy="528.00" r="8.0" fill="#C2410C"/>
+<text x="1005.34" y="531.82" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">6</tspan></text>
+<text x="1027.74" y="532.00" font-size="11.0" font-weight="400" fill="#9A3412" text-anchor="start" xml:space="preserve"><tspan y="532.00" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">S</tspan><tspan y="534.42" font-size="7.9" data-script="sub" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Jev</tspan><tspan y="532.00" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"> &gt;= 1.45</tspan></text>
+    </g>
+    <g data-edge-label="auto_remask-&gt;cli_ci" data-edge="auto_remask-&gt;cli_ci" data-from="auto_remask" data-to="cli_ci" data-label-cx="1048.0" data-label-cy="641.0">
+      <rect x="990.21" y="630.00" width="115.57" height="22.00" rx="11.0" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+      <circle cx="1001.21" cy="641.00" r="8.0" fill="#C2410C"/>
+<text x="998.16" y="644.82" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">7</tspan></text>
+<text x="1020.21" y="645.00" font-size="11.0" font-weight="400" fill="#9A3412" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">12 Parity Gates</tspan></text>
+    </g>
+  </g>
+  <g class="legend">
+    <rect x="137.6" y="664.0" width="1366.4" height="28.0" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <line x1="151.6" y1="678.0" x2="173.6" y2="678.0" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
+<text x="179.65" y="682.00" font-size="11.0" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Primary Path: SafeTensors -&gt; GDN + MoE -&gt; LowConfidence -&gt; Jev -&gt; CLI</tspan></text>
+    <line x1="582.1" y1="678.0" x2="604.1" y2="678.0" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/>
+<text x="610.06" y="682.00" font-size="11.0" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Staircase Spec, CoW Prefix Reuse &amp; Rollback</tspan></text>
+    <line x1="865.0" y1="678.0" x2="887.0" y2="678.0" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="892.95" y="682.00" font-size="11.0" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Burn 0.22 Flex Parity &amp; Async Dispatch</tspan></text>
+    <line x1="1115.9" y1="678.0" x2="1137.9" y2="678.0" stroke="#DC2626" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="5 3"/>
+<text x="1143.87" y="682.00" font-size="11.0" font-weight="400" fill="#475569" text-anchor="start" xml:space="preserve"><tspan font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Fail-Closed: SHA-256 Tamper, Corrupted Stream &amp; Backpressure</tspan></text>
+  </g>
+</svg>

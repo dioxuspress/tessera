@@ -1,0 +1,210 @@
+version: "1.0"
+meta:
+  slug: "arch"
+  title: "`tessera` v1.0.0 — Pure-Rust Dual-Engine Block-Diffusion, Gated DeltaNet & MoE"
+  subtitle: "4-Crate Physical-Boundary Workspace (`tessera-core` · `tessera-candle` · `tessera-burn` · `tessera`): L4 Parity (`< 1e-5`) · `2L×2L` Staircase · `BlockCoreset` · `Delta=64` CoW Pool"
+  domain: "Block-Diffusion LLMs & Pure-Rust Hybrid Inference"
+  stack: "Rust 2024 · Candle 0.11 · Burn 0.22.1 Flex · SafeTensors 0.8 · Tokio 1.49 · Gated DeltaNet · Clover BlockCoreset"
+  forbidden:
+    - "TODO"
+    - "TBD"
+    - "M2 Max"
+    - "M3 Max"
+theme:
+  preset: "editorial-light"
+canvas:
+  width: 1520
+  padding: 36
+diagram:
+  kind: "arch"
+  layers:
+    - id: "l1_core"
+      name: "Pure Primitives & Formats\n(`tessera-core` · 0 ML/Tokio)"
+      tone: "blue"
+      height_weight: 1.05
+      nodes:
+        - id: "l4_st"
+          title: "L4 Fixture & `SafeTensors`"
+          subtitle: "SHA-256 Lock · 132.8 KB · 29 Tensors"
+          shape: "database"
+          icon: "rust"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "staircase"
+          title: "BD3-LM `2L×2L` Staircase"
+          subtitle: "M_{BC}/M_{OBC}/M_{BD} · 0 Leaks · 128 μs"
+          shape: "kernel"
+          icon: "rust"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "cow_pool"
+          title: "`Delta=64` CoW Radix Pool"
+          subtitle: "16×16K 37.6 GiB · -99.51% · 17.3 μs"
+          shape: "cache"
+          icon: "rust"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l2_engines"
+      name: "Isolated Dual Engines\n(`tessera-candle` · `tessera-burn`)"
+      tone: "amber"
+      height_weight: 1.08
+      nodes:
+        - id: "candle_gdn"
+          title: "`Candle 0.11` GDN + Right-Conv"
+          subtitle: "FP32 Log-Decay · 0.0 Cache Drift"
+          shape: "kernel"
+          icon: "llm"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "coreset_moe"
+          title: "`BlockCoreset` & Expert-LoRA"
+          subtitle: "5.48 μs · 0 Idx Mismatch · 189.1 μs"
+          shape: "card"
+          icon: "llm"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "burn_flex"
+          title: "`Burn 0.22.1` Flex 3D Swap"
+          subtitle: "swap_dims(1,2) · 279.9 μs · 6.68e-6"
+          shape: "kernel"
+          icon: "gpu"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l3_decode"
+      name: "Parallel Decode & Guardrail\n(Clover Controls & `Jev`)"
+      tone: "purple"
+      height_weight: 1.05
+      nodes:
+        - id: "low_conf"
+          title: "`LowConfidence` Unmasking"
+          subtitle: "tau=0.90 + Top-1 Lock · 0 Mismatch"
+          shape: "queue"
+          icon: "agent"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "clover_ctrl"
+          title: "Clover Think & Close Guard"
+          subtitle: "visible_close 0% Dup · Length Brake"
+          shape: "kernel"
+          icon: "rust"
+          col: 4.25
+          span: 3.5
+        - id: "jev_gate"
+          title: "Temp-Scaled `Jev` (T^{*}=1.32)"
+          subtitle: "Clean 1.999 · Haz 1.000 · 0.0 Err"
+          shape: "gateway"
+          icon: "auth"
+          col: 8.5
+          span: 3.5
+          featured: true
+    - id: "l4_serving"
+      name: "Async Serving & CLI\n(`tessera` · `Tokio 1.49`)"
+      tone: "teal"
+      height_weight: 1.05
+      nodes:
+        - id: "tokio_cow"
+          title: "`Tokio` CoW Pool & `mpsc`"
+          subtitle: "Semaphore(2) · 0.0 Slot Mutation"
+          shape: "gateway"
+          icon: "api"
+          col: 0.0
+          span: 3.5
+          featured: true
+        - id: "auto_remask"
+          title: "Self-Healing Auto-Remask"
+          subtitle: "Hazard -> tau=0.96 -> 1.999 · Block"
+          shape: "card"
+          icon: "observability"
+          col: 4.25
+          span: 3.5
+          featured: true
+        - id: "cli_ci"
+          title: "`tessera` 8-Cmd CLI & CI"
+          subtitle: "3.77 MiB Binary · 12/12 Tests"
+          shape: "card"
+          icon: "terminal"
+          col: 8.5
+          span: 3.5
+          featured: true
+  edges:
+    - from: "l4_st"
+      to: "candle_gdn"
+      label: "29 F32 Tensors"
+      kind: "main"
+      step: 1
+    - from: "candle_gdn"
+      to: "coreset_moe"
+      label: "GDN + Right-Conv"
+      kind: "main"
+      step: 2
+    - from: "coreset_moe"
+      to: "low_conf"
+      label: "Active Block Logits"
+      kind: "main"
+      step: 3
+    - from: "low_conf"
+      to: "clover_ctrl"
+      label: "Parallel Unmask"
+      kind: "main"
+      step: 4
+    - from: "clover_ctrl"
+      to: "jev_gate"
+      label: "Pooled h -> Jev"
+      kind: "main"
+      step: 5
+    - from: "jev_gate"
+      to: "auto_remask"
+      label: "S_{Jev} >= 1.45"
+      kind: "main"
+      step: 6
+    - from: "auto_remask"
+      to: "cli_ci"
+      label: "12 Parity Gates"
+      kind: "main"
+      step: 7
+    - from: "staircase"
+      to: "coreset_moe"
+      label: "Block-Causal Spec"
+      kind: "normal"
+    - from: "cow_pool"
+      to: "burn_flex"
+      label: "Prefix Snapshot"
+      kind: "normal"
+    - from: "burn_flex"
+      to: "cli_ci"
+      label: "6.68e-6 Parity"
+      kind: "dashed"
+      corridor: "right"
+      from_side: "right"
+      to_side: "right"
+    - from: "tokio_cow"
+      to: "auto_remask"
+      label: "CoW Rollback"
+      kind: "normal"
+    - from: "low_conf"
+      to: "tokio_cow"
+      label: "Async Dispatch"
+      kind: "dashed"
+    - from: "l4_st"
+      to: "tokio_cow"
+      label: "Tamper / Burst Reject"
+      kind: "error"
+      corridor: "left"
+      from_side: "left"
+      to_side: "left"
+  legend:
+    - kind: "main"
+      label: "Primary Path: SafeTensors -> GDN + MoE -> LowConfidence -> Jev -> CLI"
+    - kind: "normal"
+      label: "Staircase Spec, CoW Prefix Reuse & Rollback"
+    - kind: "dashed"
+      label: "Burn 0.22 Flex Parity & Async Dispatch"
+    - kind: "error"
+      label: "Fail-Closed: SHA-256 Tamper, Corrupted Stream & Backpressure"
