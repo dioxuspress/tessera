@@ -1,0 +1,41 @@
+[workspace]
+members = [
+  "crates/tessera-core",
+  "crates/tessera-candle",
+  "crates/tessera-burn",
+  "crates/tessera",
+]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/dioxuspress/tessera"
+homepage = "https://rustineverything.app/course/frontier-arch-finetuning"
+authors = ["DioxusPress Contributors"]
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+undocumented_unsafe_blocks = "deny"
+
+[workspace.dependencies]
+burn = { version = "0.22.1", default-features = false, features = ["std", "flex"] }
+candle-core = "0.11.0"
+candle-nn = "0.11.0"
+safetensors = "0.8.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tessera-burn = { path = "crates/tessera-burn" }
+tessera-candle = { path = "crates/tessera-candle" }
+tessera-core = { path = "crates/tessera-core" }
+tokio = { version = "1.49.0", features = ["rt-multi-thread", "macros", "sync", "time"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

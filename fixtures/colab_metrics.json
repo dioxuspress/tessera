@@ -1,0 +1,179 @@
+{
+  "chapter": "08-hybrid-state-pool-and-rust-serve",
+  "milestone_artifact": "tessera v1.0.0",
+  "gpu_environment": {
+    "gpu_name": "NVIDIA L4",
+    "total_vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "4.57.6",
+    "safetensors": "0.8.0"
+  },
+  "exp_01_hybrid_radix_cow_state_pool": {
+    "mathematical_rollback_invariants": {
+      "checkpoint_interval_delta": 64,
+      "page_size": 16,
+      "radix_fork_hit_pos": 192,
+      "arbitrary_rollback_target_pos": 213,
+      "tokens_replayed_from_nearest_checkpoint": 21,
+      "branch_cow_isolation_mutation_err": 0.0,
+      "fp32_rollback_state_max_abs_err": 2.68e-07,
+      "fp32_rollback_output_max_abs_err": 4.77e-07
+    },
+    "l4_16session_2048ctx_benchmark": {
+      "num_concurrent_sessions": 16,
+      "shared_system_prefix_tokens": 1536,
+      "private_turn_tokens": 512,
+      "cow_arena_total_slots": 137,
+      "naive_per_token_recurrent_mib": 2144.0,
+      "hybrid_cow_delta64_recurrent_mib": 8.96,
+      "recurrent_memory_saving_pct": 99.58,
+      "recompute_from_zero_16sess_ms": 9175.27,
+      "cow_delta64_rollback_16sess_ms": 247.92,
+      "rollback_recovery_speedup_x": 37.01
+    },
+    "clover_35b_16session_16k_scaling_ledger": {
+      "naive_per_token_gdn_snapshots_gib": 7680.0,
+      "pure_40layer_full_attn_unshared_kv_gib": 20.0,
+      "hybrid_cow_delta64_gdn_pool_gib": 36.094,
+      "hybrid_radix_10layer_paged_kv_gib": 1.484,
+      "hybrid_total_pool_gib": 37.578,
+      "saving_vs_naive_per_token_pct": 99.51
+    }
+  },
+  "exp_02a_gdn_log_decay_accumulator_precision": {
+    "horizon_steps": 2048,
+    "fp32_reference_decay_rel_err": 2.329e-05,
+    "bf16_naive_decay_rel_err": 0.7839,
+    "bf16_naive_state_rel_l2_err": 0.0807,
+    "fp16_naive_decay_rel_err": 0.0645,
+    "fp16_naive_state_rel_l2_err": 0.0058,
+    "bf16_with_fp32_decay_guard_state_rel_l2_err": 0.1127,
+    "guard_error_reduction_vs_naive_bf16_x": 0.72
+  },
+  "exp_02b_olmoe_selective_fp8_int4_quantization": {
+    "upstream_model": "allenai/OLMoE-1B-7B-0924-Instruct",
+    "peak_vram_mib": 13302.4,
+    "parameter_share_audit": {
+      "total_params": 6919161856,
+      "routed_expert_ffn_params": 6442450944,
+      "routed_expert_share_pct": 93.11,
+      "router_gate_params": 2097152,
+      "router_gate_share_pct": 0.0303,
+      "router_bf16_total_mib": 4.0
+    },
+    "quantization_regimes": {
+      "1_bf16_full_reference": {
+        "router_mode": "bf16",
+        "expert_mode": "bf16",
+        "estimated_weight_gib": 12.888,
+        "weight_compression_saving_pct": 0.0,
+        "eval_nll": 3.3744,
+        "eval_ppl": 29.2076,
+        "logit_kl_vs_bf16": 0.0,
+        "top8_expert_recall_overlap_pct": 100.0
+      },
+      "2_reckless_int4_router_and_per_tensor_experts": {
+        "router_mode": "int4_per_tensor",
+        "expert_mode": "int4_per_tensor",
+        "estimated_weight_gib": 3.885,
+        "weight_compression_saving_pct": 69.86,
+        "eval_nll": 8.2784,
+        "eval_ppl": 3937.8373,
+        "logit_kl_vs_bf16": 6.03863,
+        "top8_expert_recall_overlap_pct": 64.6
+      },
+      "3_int4_router_only_bf16_experts_isolate": {
+        "router_mode": "int4_per_tensor",
+        "expert_mode": "bf16",
+        "estimated_weight_gib": 12.885,
+        "weight_compression_saving_pct": 0.02,
+        "eval_nll": 3.8242,
+        "eval_ppl": 45.7964,
+        "logit_kl_vs_bf16": 0.7658,
+        "top8_expert_recall_overlap_pct": 73.64
+      },
+      "4_selective_fp8_e4m3_experts_bf16_router": {
+        "router_mode": "bf16",
+        "expert_mode": "fp8_e4m3",
+        "estimated_weight_gib": 6.982,
+        "weight_compression_saving_pct": 45.83,
+        "eval_nll": 3.3842,
+        "eval_ppl": 29.4943,
+        "logit_kl_vs_bf16": 0.00999,
+        "top8_expert_recall_overlap_pct": 98.78
+      },
+      "5_selective_int4_g128_experts_bf16_router": {
+        "router_mode": "bf16",
+        "expert_mode": "int4_g128",
+        "estimated_weight_gib": 4.075,
+        "weight_compression_saving_pct": 68.38,
+        "eval_nll": 3.438,
+        "eval_ppl": 31.1247,
+        "logit_kl_vs_bf16": 0.08962,
+        "top8_expert_recall_overlap_pct": 95.75
+      }
+    }
+  },
+  "exp_02c_qwen_jev_calibrated_guardrail": {
+    "judge_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dataset_sha256_16": "723a6f832c14a11c",
+    "peak_vram_mib": 3804.0,
+    "single_prefill_jev_latency_ms": 46.61,
+    "verbose_64tok_cot_latency_ms": 2176.84,
+    "jev_vs_cot_speedup_x": 46.7,
+    "calibrated_temperature_t_star": 7.4531,
+    "calibration_metrics": {
+      "raw_uncalibrated_nll": 2.9522,
+      "post_temp_scaling_nll": 1.0686,
+      "raw_10bin_ece": 0.6406,
+      "post_temp_scaling_10bin_ece": 0.3309,
+      "raw_brier_score": 1.2051,
+      "post_temp_scaling_brier_score": 0.6579,
+      "clean_vs_defective_roc_auc": 1.0
+    },
+    "adaptive_remasking_guardrail_loop": {
+      "guardrail_min_jev_score": 1.45,
+      "total_requests": 30,
+      "remask_triggered_count": 30,
+      "unprotected_clean_delivery_pct": 76.67,
+      "jev_guarded_clean_delivery_pct": 100.0
+    }
+  },
+  "exp_03_safetensors_rust_fixture_export": {
+    "tensor_count": 29,
+    "total_fp32_parameters": 32619,
+    "fixture_file_bytes": 690656,
+    "cross_precision_drift_audit": {
+      "ada_tf32_vs_ieee_fp32_gemm_max_err": 0.028152,
+      "burn_untransposed_3d_expert_max_err": 5.3983,
+      "prefix_cache_vs_full_forward_max_err": 0.0
+    },
+    "parallel_block_decode_verification": {
+      "exact_block_match_rate_pct": 100.0,
+      "steps_per_sample": [
+        1,
+        1,
+        1
+      ],
+      "mean_tokens_per_nfe": 8.0,
+      "clean_jev_scores": [
+        1.9985,
+        1.9945,
+        1.9973
+      ],
+      "hazard_jev_scores": [
+        1.0001,
+        1.0007,
+        1.0001
+      ],
+      "corrupted_jev_scores": [
+        0.0005,
+        0.0006,
+        0.0004
+      ]
+    }
+  }
+}

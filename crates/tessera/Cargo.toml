@@ -1,0 +1,20 @@
+[package]
+name = "tessera"
+description = "Pure-Rust dual-engine (Candle 0.11 + Burn 0.22.1 Flex) Block-Diffusion, Gated DeltaNet, and BlockCoreset MoE inference CLI and Tokio CoW-pooled adaptive remasking gateway."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tessera-burn.workspace = true
+tessera-candle.workspace = true
+tessera-core.workspace = true
+tokio.workspace = true

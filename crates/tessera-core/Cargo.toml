@@ -1,0 +1,17 @@
+[package]
+name = "tessera-core"
+description = "Zero-ML, zero-async pure-Rust primitives for Block-Diffusion LLMs (BD3-LM / Clover 2Lx2L staircase mask, BlockCoreset MoE routing, LowConfidence + think-bias decoding, Delta=64 periodic CoW hybrid state pool, SafeTensors packing, and golden parity gates)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+safetensors.workspace = true
+serde.workspace = true
+serde_json.workspace = true
